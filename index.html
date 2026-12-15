@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>(주)블루아트컴퍼니 | 실장 최원석</title>
+
+  <!-- 카카오톡/SNS 링크 미리보기 (OG 태그) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://card2.blueartcompany.kr/">
+  <meta property="og:title" content="(주)블루아트컴퍼니 실장 최원석">
+  <meta property="og:description" content="20년 전통의 행복한 교육·문화·예술 콘텐츠 및 행사 퍼포먼스 전문 기업">
+  <meta property="og:image" content="https://card2.blueartcompany.kr/images/or-card.png?v=2">
+  <link rel="icon" href="./favicon.ico">
+
+  <!-- 카카오 JavaScript SDK -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --primary: #2e2a72;
+      --accent: #5b21b6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px 12px 40px;
+    }
+
+    .card-wrap {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(30, 27, 75, 0.12);
+    }
+
+    /* 상단 헤더 (명함 앞면 딥블루-퍼플 톤 반영) */
+    .header {
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.72) 100%),
+        url('./images/background.png') center / cover no-repeat;
+      padding: 32px 24px 26px;
+      color: #fff;
+      position: relative;
+    }
+
+    .slogan {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: #c4b5fd;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .company {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .sub-company {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-bottom: 16px;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .history-list {
+      font-size: 12px;
+      line-height: 1.65;
+      opacity: 0.88;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 12px;
+    }
+
+    .body {
+      padding: 22px 20px 26px;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    /* 원터치 연락 버튼 (4칸 균등 분할) */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px 4px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-btn:active {
+      background: #e2e8f0;
+    }
+
+    /* 연락처 저장 & 카톡 공유 버튼 */
+    .save-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #1e3a8a 0%, #5b21b6 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .save-btn:active {
+      opacity: 0.9;
+    }
+
+    .kakao-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #fee500;
+      color: #191919;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .kakao-btn:active {
+      opacity: 0.9;
+    }
+
+    /* 상세 연락처 정보 */
+    .contact-info {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 600;
+      width: 58px;
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    /* 사업 분야 카드 */
+    .biz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .biz-item {
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      border-left: 4px solid #cbd5e1;
+      background: #f8fafc;
+      word-break: keep-all;
+    }
+
+    .biz-item strong {
+      display: inline-block;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .biz-1 { border-left-color: #10b981; background: #ecfdf5; }
+    .biz-2 { border-left-color: #eab308; background: #fefce8; }
+    .biz-3 { border-left-color: #ec4899; background: #fdf2f8; }
+    .biz-4 { border-left-color: #3b82f6; background: #eff6ff; }
+    .biz-5 { border-left-color: #22c55e; background: #f0fdf4; }
+    .biz-6 { border-left-color: #06b6d4; background: #ecfeff; }
+
+    /* 링크 버튼 */
+    .link-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .link-btn:active {
+      background: #f1f5f9;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="card-wrap">
+    <!-- 상단 헤더 -->
+    <section class="header">
+      <p class="slogan">자유로운 상상! 마음이 머무는 예술!</p>
+      <h1 class="company">(주)블루아트컴퍼니</h1>
+      <p class="sub-company">행복한 교육·문화·예술 콘텐츠 기획전문</p>
+      <div class="name-row">
+        <span class="role">실장</span>
+        <span class="name">최원석</span>
+      </div>
+      <div class="history-list">
+- (주)블루아트컴퍼니 실장
+      </div>
+    </section>
+
+    <section class="body">
+      <!-- 기업 소개 -->
+      <div class="intro-text">
+        블루아트컴퍼니는 <strong>20년 동안</strong> 행복한 문화예술콘텐츠를 만들어온 공연기획 및 행사 퍼포먼스 전문 기업입니다.
+      </div>
+
+      <!-- 원터치 버튼 -->
+      <div class="quick-actions">
+        <a href="tel:010-5778-0599" class="q-btn">
+          <span>📞</span>
+          <span>휴대폰</span>
+        </a>
+        <a href="sms:010-5778-0599" class="q-btn">
+          <span>💬</span>
+          <span>문자</span>
+        </a>
+        <!-- 블로그 (네이버 초록색 로고) -->
+        <a href="https://blog.naver.com/5360599" target="_blank" rel="noopener noreferrer" class="q-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="6" fill="#03C75A"/>
+            <path d="M13.6 12.6L10.2 7.5H7.5V16.5H10.4V11.4L13.8 16.5H16.5V7.5H13.6V12.6Z" fill="white"/>
+          </svg>
+          <span>블로그</span>
+        </a>
+
+        <!-- 인스타그램 (그라데이션 로고) -->
+        <a href="https://www.instagram.com/blue_magictheater/" target="_blank" rel="noopener noreferrer" class="q-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="ig-grad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F58529"/>
+                <stop offset="50%" stop-color="#DD2A7B"/>
+                <stop offset="100%" stop-color="#8134AF"/>
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="6" fill="url(#ig-grad)"/>
+            <rect x="6" y="6" width="12" height="12" rx="3.5" stroke="white" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="2.8" stroke="white" stroke-width="1.8"/>
+            <circle cx="15.7" cy="8.3" r="1" fill="white"/>
+          </svg>
+          <span>인스타</span>
+        </a>
+      </div>
+
+      <!-- 연락처 저장 -->
+      <a href="./contact.vcf" class="save-btn" onclick="showToast('연락처 앱 또는 알림창의 파일을 눌러 저장해 주세요!')" style="display: block; text-align: center; text-decoration: none;">
+        + 휴대폰에 연락처 저장하기
+      </a>
+
+      <!-- 카카오톡 공유하기 -->
+      <button type="button" class="kakao-btn" onclick="shareKakao()">
+        💬 카카오톡으로 명함 보내기
+      </button>
+
+      <!-- 연락처 상세 -->
+      <div class="contact-info">
+        <div class="info-row">
+          <span class="info-label">H.P</span>
+          <a href="tel:010-5778-0599" class="info-val">010-5778-0599</a>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Fax.</span>
+          <span class="info-val" onclick="copyText('050-4379-0599', '팩스 번호가 복사되었습니다.')" style="cursor:pointer;">050-4379-0599 📋</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <a href="mailto:5360599@naver.com" class="info-val">5360599@naver.com</a>
+        </div>
+      </div>
+
+      <!-- 홈페이지 링크 -->
+      <a href="https://linkon.id/bluemagic" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <span>🎩 블루아트컴퍼니 포트폴리오 보기</span>
+        <span>→</span>
+      </a>
+
+      <!-- 사업 분야 -->
+      <p class="section-title">주요 사업 분야</p>
+      <div class="biz-list">
+        <div class="biz-item biz-4">
+          <strong>행사기획</strong> | 기업행사, 축제, 학교행사, 각종연수
+        </div>
+        <div class="biz-item biz-5">
+          <strong>행사퍼포먼스</strong> | 매직트리&amp;새싹&amp;플라워&amp;과일, 풍선, 열쇠, 수조퍼포먼스
+        </div>
+        <div class="biz-item biz-2">
+          <strong>문화예술</strong> | 마술, 버블, 벌룬, 복화술, 샌드아트, 저글링, 클래식, 뮤지컬, 비보이, 음악회
+        </div>
+        <div class="biz-item biz-3">
+          <strong>기획공연</strong> | 흡연예방, 인성교육, 장애인식개선, 학교폭력예방, 과학미술, 환경보호
+        </div>        
+        <div class="biz-item biz-6">
+          <strong>장비대여</strong> | 자이언트플라워, 트러스, 매직포토존, 플라워마차, 음향, 조명, 무대설치
+        </div>
+        <div class="biz-item biz-1">
+          <strong>진로진학</strong> | AI코딩, 4차산업, ESG, 미디어, 공예, 요리, 서비스, 동물친화, 전통체험
+        </div>
+      </div>
+
+      <footer class="footer">
+        © (주)블루아트컴퍼니. All rights reserved.
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // 카카오 JavaScript SDK 초기화
+    if (window.Kakao && !Kakao.isInitialized()) {
+      Kakao.init('7581dc80446d5c794c89e2b27ee272fc');
+    }
+
+    function shareKakao() {
+      if (!window.Kakao || !Kakao.isInitialized()) {
+        showToast('카카오 공유 기능을 불러오는 중입니다.');
+        return;
+      }
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: '(주)블루아트컴퍼니 실장 최원석',
+          description: '20년 전통의 행복한 교육·문화·예술 콘텐츠 및 행사 퍼포먼스 전문 기업',
+          imageUrl: 'https://card2.blueartcompany.kr/images/or-card.png?v=3',
+          imageWidth: 1200,
+          imageHeight: 630,
+          link: {
+            mobileWebUrl: 'https://card2.blueartcompany.kr/',
+            webUrl: 'https://card2.blueartcompany.kr/',
+          },
+        },
+        buttons: [
+          {
+            title: '명함 보기',
+            link: {
+              mobileWebUrl: 'https://card2.blueartcompany.kr/',
+              webUrl: 'https://card2.blueartcompany.kr/',
+            },
+          },
+          {
+            title: '전화 상담',
+            link: {
+              mobileWebUrl: 'https://card2.blueartcompany.kr/?call=1',
+              webUrl: 'https://card2.blueartcompany.kr/?call=1',
+            },
+          },
+        ],
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg);
+      }).catch(() => {
+        showToast('복사에 실패했습니다.');
+      });
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:최;원석;;;',
+        'FN:최원석 실장 ((주)블루아트컴퍼니)',
+        'ORG:(주)블루아트컴퍼니',
+        'TITLE:실장',
+        'TEL;TYPE=CELL,VOICE:010-5778-0599',
+        'TEL;TYPE=FAX:050-4379-0599',
+        'EMAIL;TYPE=INTERNET:5360599@naver.com',
+        'URL:https://blueartcompany.kr',
+        'NOTE:20년 전통 행복한 교육·문화·예술 콘텐츠 기획 및 행사 퍼포먼스 전문 기업',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '블루아트컴퍼니_최원석실장.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // 카톡 [전화 상담] 버튼(?call=1)으로 들어왔을 때 바로 실행
+    if (window.location.search.includes('call=1')) {
+      window.location.href = 'tel:010-5778-0599';
+
+      const callOverlay = document.createElement('div');
+      callOverlay.style.cssText = `
+        position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+        display: flex; align-items: center; justify-content: center;
+        z-index: 9999; padding: 20px;
+      `;
+      callOverlay.innerHTML = `
+        <div style="
+          background: #fff; width: 100%; max-width: 320px; border-radius: 20px;
+          padding: 24px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        ">
+          <p style="font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">
+            (주)블루아트컴퍼니
+          </p>
+          <p style="font-size: 14px; color: #475569; margin-bottom: 18px;">
+            실장 최원석 · 010-5778-0599
+          </p>
+          <a href="tel:010-5778-0599" style="
+            display: block; width: 100%; padding: 14px; border-radius: 12px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #5b21b6 100%);
+            color: #fff; font-size: 15px; font-weight: 700; text-decoration: none;
+            margin-bottom: 10px;
+          ">📞 지금 바로 전화 걸기</a>
+          <button type="button" onclick="this.parentElement.parentElement.remove()" style="
+            width: 100%; padding: 10px; border: none; background: transparent;
+            color: #64748b; font-size: 13px; cursor: pointer;
+          ">명함 계속 보기</button>
+        </div>
+      `;
+      document.body.appendChild(callOverlay);
+    }
+  </script>
+</body>
+</html>
